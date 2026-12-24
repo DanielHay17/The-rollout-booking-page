@@ -9,6 +9,7 @@ Four pages and a small API, deployed as one Cloudflare Worker (`rollout-funnel`)
 | `/welcome` | `src/pages/welcome.tsx` | The survey: three multiple-choice taps (AI stage, where the manual work is, team size), then first name, company name and mobile (all required) on one screen. |
 | `/sprint` | `src/pages/sprint.tsx` | VSL and the iClosed calendar, personalised from the survey. Until there's a VSL, real footage of a build plays in its place. Nothing on it links off the page except the calendar. |
 | `/black-friday` | `src/pages/black-friday.tsx` | The Black Friday offer: The Rollout Workshop, three months for $999. Emails, texts and sales calls point here. The Stripe link, deadline and course date live in `config.blackFriday`. Short links: `/bf` for emails, `/deal` for texts (opens at the offer block). For ads, add `?utm_source=facebook&utm_medium=paid&utm_campaign=black-friday`. |
+| `/tutoring` | `src/pages/tutoring.tsx` | The proposal page Daniel sends after a call: what tutoring is, a client video, the builds and reviews, then the monthly price and Stripe checkout. The Stripe link, price, price-rise date and YouTube videos live in `config.tutoring`. |
 | `/booked` | `src/pages/booked.tsx` | After booking: accept the invite, what to prepare, a few case studies to read. |
 | `/privacy` | `privacy.html` | What the site collects, and the Meta pixel notice Meta's terms require. Linked from every page's footer. |
 
