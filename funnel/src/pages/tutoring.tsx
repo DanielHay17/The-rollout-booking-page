@@ -10,7 +10,6 @@ import { ProjectGrid, STORIES_LINKEDIN_COUNT, STORIES_REVIEW_COUNT, Stars } from
 import { CtaLink, PageColumn, SiteFooter, SiteHeader, mountPage } from "@/components/site";
 import { config } from "@/config";
 import { attribution, currentState } from "@/lib/funnel";
-import { cn } from "@/lib/utils";
 import { initPixel, trackPixel, trackPixelCustom } from "@/lib/pixel";
 
 /*
@@ -73,32 +72,28 @@ function TutoringPage() {
           {leadVideo ? <VideoCard video={leadVideo} /> : null}
         </section>
 
-        <dl className="mt-7 grid grid-cols-2 rounded-md border bg-card md:grid-cols-[1.7fr_1fr_1.15fr]">
-          <div className="col-span-2 flex items-center gap-4 border-b px-4 py-3 md:col-span-1 md:border-r md:border-b-0">
+        <dl className="mt-7 rounded-md border bg-card sm:flex sm:items-center">
+          <div className="flex items-center gap-4 px-4 py-3 sm:flex-1">
             <StayRing percent={plan.stayRate.percent} />
             <div className="flex flex-col">
               <dt className="order-last mt-0.5 text-[0.8125rem] leading-snug text-muted-foreground">
                 {plan.stayRate.percent}% stay each month, on average since {plan.stayRate.since}. Cancel any time.
               </dt>
-              <dd className="font-serif text-lg leading-tight font-bold">There&apos;s a reason our clients stay</dd>
+              <dd className="font-serif text-lg leading-tight font-bold sm:text-xl">
+                There&apos;s a reason our clients stay
+              </dd>
             </div>
           </div>
-          <Stat
-            className="border-r"
-            value="5.0 stars"
-            label={`${STORIES_REVIEW_COUNT} client reviews, ${STORIES_LINKEDIN_COUNT} on LinkedIn`}
-          >
-            <span className="flex items-center gap-1.5">
+          <div className="flex items-center justify-between gap-3 border-t px-4 py-2.5 sm:my-3 sm:flex-col sm:items-start sm:gap-1 sm:border-t-0 sm:border-l sm:px-6 sm:py-1">
+            <dd className="flex items-center gap-2">
+              <span className="font-serif text-lg leading-tight font-bold">5.0</span>
               <Stars small />
-              <LinkedInMark className="h-3.5 w-3.5 text-[#0a66c2]" />
-            </span>
-          </Stat>
-          <Stat value="4 hrs to 30 min" label="a week on expense claims, for a Sydney bookkeeper">
-            <span className="block space-y-1" aria-hidden="true">
-              <span className="block h-1.5 rounded-full bg-muted" />
-              <span className="block h-1.5 w-[12.5%] rounded-full bg-primary" />
-            </span>
-          </Stat>
+              <LinkedInMark className="h-4 w-4 text-[#0a66c2]" />
+            </dd>
+            <dt className="text-[0.8125rem] leading-snug text-muted-foreground sm:whitespace-nowrap">
+              {STORIES_REVIEW_COUNT} reviews, {STORIES_LINKEDIN_COUNT} on LinkedIn
+            </dt>
+          </div>
         </dl>
 
         <section className="mt-14">
@@ -280,28 +275,6 @@ function VideoCard({ video }: { video: CaseStudy }) {
         </span>
       </figcaption>
     </figure>
-  );
-}
-
-function Stat({
-  value,
-  label,
-  className,
-  children,
-}: {
-  value: string;
-  label: string;
-  className?: string;
-  children?: React.ReactNode;
-}) {
-  return (
-    <div className={cn("flex flex-col justify-center px-4 py-3", className)}>
-      <dt className="order-last text-[0.8125rem] leading-snug text-muted-foreground">{label}</dt>
-      <dd>
-        <span className="font-serif text-lg leading-tight font-bold">{value}</span>
-        <span className="mt-1 mb-1.5 block">{children}</span>
-      </dd>
-    </div>
   );
 }
 
