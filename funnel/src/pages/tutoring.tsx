@@ -3,10 +3,14 @@ import "../index.css";
 import * as React from "react";
 import { ArrowDown, ArrowRight, Check, Play } from "lucide-react";
 
-import { ProjectGrid, STORIES_REVIEW_COUNT, Stars } from "@/components/projects";
+import { ClaudeSetup } from "@/components/claude-setup";
+import { LinkedInMark } from "@/components/linkedin-mark";
+import { StayRing } from "@/components/stay-ring";
+import { ProjectGrid, STORIES_LINKEDIN_COUNT, STORIES_REVIEW_COUNT, Stars } from "@/components/projects";
 import { CtaLink, PageColumn, SiteFooter, SiteHeader, mountPage } from "@/components/site";
 import { config } from "@/config";
 import { attribution, currentState } from "@/lib/funnel";
+import { cn } from "@/lib/utils";
 import { initPixel, trackPixel, trackPixelCustom } from "@/lib/pixel";
 
 /*
@@ -69,10 +73,31 @@ function TutoringPage() {
           {leadVideo ? <VideoCard video={leadVideo} /> : null}
         </section>
 
-        <dl className="mt-10 grid divide-y rounded-md border bg-card sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          <Stat value={plan.businessesHelped} label="businesses helped to use Claude" />
-          <Stat value="5.0 stars" label={`from ${STORIES_REVIEW_COUNT} client reviews`} />
-          <Stat value="4 hrs to 30 min" label="a week on staff expense claims, for a Sydney bookkeeper" />
+        <dl className="mt-10 grid divide-y rounded-md border bg-card sm:grid-cols-2 sm:divide-y-0">
+          <div className="flex items-center gap-5 px-5 py-6 sm:col-span-2 sm:gap-8 sm:border-b sm:px-8">
+            <StayRing percent={plan.stayRate.percent} />
+            <div className="flex flex-col">
+              <dt className="order-last mt-2 text-sm text-muted-foreground sm:text-base">
+                {plan.stayRate.percent}% of clients stay each month, on average since {plan.stayRate.since}. It&apos;s
+                month to month, so they can cancel any time.
+              </dt>
+              <dd className="font-serif text-2xl leading-tight font-bold sm:text-[2rem]">
+                There&apos;s a reason our clients stay
+              </dd>
+            </div>
+          </div>
+          <Stat value="5.0 stars" label={`from ${STORIES_REVIEW_COUNT} client reviews, ${STORIES_LINKEDIN_COUNT} of them on LinkedIn`}>
+            <span className="flex items-center gap-2">
+              <Stars small />
+              <LinkedInMark className="h-4 w-4 text-[#0a66c2]" />
+            </span>
+          </Stat>
+          <Stat className="sm:border-l" value="4 hrs to 30 min" label="a week on staff expense claims, for a Sydney bookkeeper">
+            <span className="block space-y-1.5" aria-hidden="true">
+              <span className="block h-2 rounded-full bg-muted" />
+              <span className="block h-2 w-[12.5%] rounded-full bg-primary" />
+            </span>
+          </Stat>
         </dl>
 
         <section className="mt-14">
@@ -81,15 +106,7 @@ function TutoringPage() {
             Claude is like an eager intern on day one: smart, but it can&apos;t see your business yet. It
             needs three things.
           </p>
-          <ol className="mt-5 grid gap-4 sm:grid-cols-3">
-            {STEPS.map((step, i) => (
-              <li key={step.title} className="rounded-md border bg-card px-4 py-4 sm:px-5">
-                <p className="font-serif text-2xl font-bold text-primary-hover">{i + 1}</p>
-                <h3 className="mt-1 text-lg leading-snug font-bold">{step.title}</h3>
-                <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">{step.body}</p>
-              </li>
-            ))}
-          </ol>
+          <ClaudeSetup />
         </section>
 
         {moreVideos.length ? (
@@ -173,21 +190,6 @@ function TutoringPage() {
     </>
   );
 }
-
-const STEPS = [
-  {
-    title: "Your tools",
-    body: "We connect Claude to what you already use, like Xero, Microsoft 365 or your spreadsheets, so you stop copying and pasting.",
-  },
-  {
-    title: "A memory",
-    body: "Claude forgets between chats. We give it one place that holds your files, your data and how your business works.",
-  },
-  {
-    title: "Skills",
-    body: "A skill is like an SOP. Once a job works, we save it, so Claude does it the same way next time.",
-  },
-];
 
 const INCLUDED = [
   { title: "Two one-hour video calls a month", body: "Just you and me, working on your own files." },
@@ -280,11 +282,24 @@ function VideoCard({ video }: { video: CaseStudy }) {
   );
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
+function Stat({
+  value,
+  label,
+  className,
+  children,
+}: {
+  value: string;
+  label: string;
+  className?: string;
+  children?: React.ReactNode;
+}) {
   return (
-    <div className="flex flex-col-reverse justify-end px-5 py-4">
-      <dt className="mt-1 text-sm text-muted-foreground">{label}</dt>
-      <dd className="font-serif text-2xl leading-tight font-bold">{value}</dd>
+    <div className={cn("flex flex-col px-5 py-4", className)}>
+      <dt className="order-last text-sm text-muted-foreground">{label}</dt>
+      <dd>
+        <span className="font-serif text-2xl leading-tight font-bold">{value}</span>
+        <span className="mt-2.5 mb-2.5 block">{children}</span>
+      </dd>
     </div>
   );
 }
