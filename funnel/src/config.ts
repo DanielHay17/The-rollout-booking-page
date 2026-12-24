@@ -106,14 +106,17 @@ export const config = {
         who: "Chris, partner at a 10-person accounting firm",
         length: "5 min",
       },
-      {
-        youtubeId: "",
-        thumbnail: "/assets/case-studies/architect-ads.jpg",
-        title: "An architect's first Meta ads, set up with Claude",
-        who: "Glen, architect",
-        length: "2 min",
-      },
     ],
+    /**
+     * Glen's case study, in place of the picture on his card. It plays the file
+     * from this site until youtubeId is filled in, then plays from YouTube.
+     */
+    glenVideo: {
+      youtubeId: "",
+      src: "/assets/case-studies/architect-ads.mp4",
+      thumbnail: "/assets/case-studies/architect-ads.jpg",
+      title: "An architect's first Meta ads, set up with Claude",
+    },
   },
 
   /** Daniel's LinkedIn profile, e.g. https://www.linkedin.com/in/... */

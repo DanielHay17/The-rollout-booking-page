@@ -29,6 +29,8 @@ type Project = {
   who: string;
   title: string;
   detail: string;
+  /** Ends the detail with a line about the picture. Left out when a video replaces it. */
+  imageNote?: string;
   image?: { src: string; width: number; height: number; alt: string };
   /** Several 16:9 (1280x720) screenshots that take turns, in place of one image. */
   slides?: { src: string; alt: string }[];
@@ -92,7 +94,8 @@ const GLEN: Project = {
   who: "Meta ads",
   title: "Replaced a $1,000+ a month ad agency with Claude",
   detail:
-    "On our first call we connected Claude to his ad account and it built his first campaign from photos of his own projects. Glen picks the budget, checks the creative and presses publish. That's him watching the first ads come out.",
+    "On our first call we connected Claude to his ad account and it built his first campaign from photos of his own projects. Glen picks the budget, checks the creative and presses publish.",
+  imageNote: "That's him watching the first ads come out.",
   image: {
     src: "/assets/work/glen-first-ads.jpg",
     width: 1280,
@@ -354,11 +357,14 @@ function ProjectCard({
   preview,
   align,
   charts,
+  media,
 }: {
   project: Project;
   preview: boolean;
   align: boolean;
   charts: boolean;
+  /** Shown in place of the project's own picture. */
+  media?: React.ReactNode;
 }) {
   const { image, slides, video, review } = project;
   const showReview = review && ((review.quote && !review.pending) || preview);
@@ -369,7 +375,9 @@ function ProjectCard({
         align ? "grid grid-rows-subgrid gap-0" : "flex flex-col",
       )}
     >
-      {slides ? (
+      {media ? (
+        <div className="border-b">{media}</div>
+      ) : slides ? (
         <ProjectSlides slides={slides} />
       ) : video ? (
         <ProjectVideo video={video} />
@@ -393,7 +401,10 @@ function ProjectCard({
           <span className="text-muted-foreground"> &middot; {project.who}</span>
         </p>
         <h3 className="mt-1.5 font-serif text-[1.375rem] leading-tight font-bold">{project.title}</h3>
-        <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">{project.detail}</p>
+        <p className="mt-1.5 text-[0.9375rem] text-muted-foreground">
+          {project.detail}
+          {project.imageNote && !media ? ` ${project.imageNote}` : null}
+        </p>
         {charts && project.chart && (!project.chart.pending || preview) ? <SavingChart chart={project.chart} /> : null}
       </div>
       <div className="flex flex-1 flex-col px-4 sm:px-5">
@@ -625,8 +636,17 @@ function Slot({ className, children }: { className?: string; children: React.Rea
  * Every build, two to a row on desktop, with the reviews lined up across each row.
  * `stories` opens the grid with Shaun and Glen, the two clients the Black
  * Friday emails are about, and shows their before-and-after charts.
+ * `glenMedia` takes the place of Glen's screenshot, e.g. his case-study video.
  */
-export function ProjectGrid({ preview, stories = false }: { preview: boolean; stories?: boolean }) {
+export function ProjectGrid({
+  preview,
+  stories = false,
+  glenMedia,
+}: {
+  preview: boolean;
+  stories?: boolean;
+  glenMedia?: React.ReactNode;
+}) {
   const projects = stories ? STORIES : PROJECTS;
   return (
     <div className="grid gap-4 sm:grid-cols-2">
@@ -634,7 +654,16 @@ export function ProjectGrid({ preview, stories = false }: { preview: boolean; st
         // The card beside this one on desktop, two to a row.
         const partner = projects[i % 2 === 0 ? i + 1 : i - 1];
         const align = !partner || hasMedia(partner, preview) === hasMedia(project, preview);
-        return <ProjectCard key={project.title} project={project} preview={preview} align={align} charts={stories} />;
+        return (
+          <ProjectCard
+            key={project.title}
+            project={project}
+            preview={preview}
+            align={align}
+            charts={stories}
+            media={project === GLEN ? glenMedia : undefined}
+          />
+        );
       })}
     </div>
   );

@@ -19,7 +19,7 @@ import { initPixel, trackPixel, trackPixelCustom } from "@/lib/pixel";
 
 const plan = config.tutoring;
 type CaseStudy = (typeof plan.videos)[number];
-const VIDEOS: CaseStudy[] = plan.videos.filter((video) => video.youtubeId !== "");
+const VIDEOS: CaseStudy[] = plan.videos.filter((video) => Boolean(video.youtubeId));
 
 function TutoringPage() {
   const state = React.useMemo(() => currentState(), []);
@@ -109,7 +109,7 @@ function TutoringPage() {
             <Stars small /> <strong>5.0</strong>
             <span className="text-muted-foreground">from {STORIES_REVIEW_COUNT} client reviews</span>
           </p>
-          <ProjectGrid preview={preview} stories />
+          <ProjectGrid preview={preview} stories glenMedia={<VideoPlayer video={plan.glenVideo} />} />
         </section>
 
         <section id="start" className="mt-14 scroll-mt-6">
@@ -215,39 +215,60 @@ const FAQS = [
   },
 ];
 
-/** A YouTube case study. YouTube only loads once they press play. */
-function VideoCard({ video }: { video: CaseStudy }) {
+type Playable = { youtubeId: string; src?: string; thumbnail: string; title: string };
+
+/** A video that loads once they press play: from YouTube, or a file on this site. */
+function VideoPlayer({ video }: { video: Playable }) {
   const [playing, setPlaying] = React.useState(false);
   return (
-    <figure>
-      <div className="relative aspect-video overflow-hidden rounded-md border bg-card">
-        {playing ? (
-          <iframe
-            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
-            title={video.title}
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-            className="absolute inset-0 h-full w-full border-0"
-          />
-        ) : (
-          <button
-            type="button"
-            aria-label={`Play video: ${video.title}`}
-            onClick={() => {
-              setPlaying(true);
-              trackPixelCustom("TutoringVideoPlay");
-            }}
-            className="group absolute inset-0 cursor-pointer"
-          >
-            <img src={video.thumbnail} alt="" width={1280} height={720} className="h-full w-full object-cover" />
-            <span className="absolute inset-0 flex items-end justify-center pb-4">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform group-hover:scale-105">
-                <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
-              </span>
+    <div className="relative aspect-video overflow-hidden bg-card">
+      {!playing ? (
+        <button
+          type="button"
+          aria-label={`Play video: ${video.title}`}
+          onClick={() => {
+            setPlaying(true);
+            trackPixelCustom("TutoringVideoPlay");
+          }}
+          className="group absolute inset-0 cursor-pointer"
+        >
+          <img src={video.thumbnail} alt="" width={1280} height={720} className="h-full w-full object-cover" />
+          <span className="absolute inset-0 flex items-end justify-center pb-4">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg transition-transform group-hover:scale-105">
+              <Play className="ml-1 h-7 w-7 fill-current" aria-hidden="true" />
             </span>
-          </button>
-        )}
+          </span>
+        </button>
+      ) : video.youtubeId ? (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
+          title={video.title}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          className="absolute inset-0 h-full w-full border-0"
+        />
+      ) : (
+        <video
+          src={video.src}
+          poster={video.thumbnail}
+          aria-label={video.title}
+          controls
+          autoPlay
+          playsInline
+          className="absolute inset-0 h-full w-full bg-black"
+        />
+      )}
+    </div>
+  );
+}
+
+/** A YouTube case study, with its caption. */
+function VideoCard({ video }: { video: CaseStudy }) {
+  return (
+    <figure>
+      <div className="overflow-hidden rounded-md border">
+        <VideoPlayer video={video} />
       </div>
       <figcaption className="mt-2.5 text-sm">
         <strong>{video.title}</strong>
