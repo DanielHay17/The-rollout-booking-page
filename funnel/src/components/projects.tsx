@@ -61,9 +61,9 @@ type Project = {
 const SHAUN: Project = {
   client: "A Sydney bookkeeping practice",
   who: "Xero bookkeeping",
-  title: "40 to 50 staff expense claims a month, checked and reimbursed",
+  title: "40 to 50 staff expense claims a month, ready for the pay run",
   detail:
-    "Two jobs off the bookkeeper's desk: Claude checks every claim's account and GST and flags the wrong ones, then files the rest in payroll as employee reimbursements for the next pay run.",
+    "Claude adds the approved claims to payroll as employee reimbursements, ready for the next pay run. Shaun checks them before anyone gets paid.",
   image: {
     src: "/assets/work/expense-claims.jpg",
     width: 900,

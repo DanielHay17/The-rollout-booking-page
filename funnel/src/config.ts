@@ -96,7 +96,7 @@ export const config = {
      * average: 100 minus (clients who stopped / total months of tutoring).
      * Worked out from Stripe on 24 Dec 2026. Redo it when someone leaves.
      */
-    stayRate: { percent: 92, since: "September 2026" },
+    stayRate: { percent: 96, since: "September 2026" },
     /**
      * Client case studies on YouTube. The first is the video at the top; the
      * rest show under "More client stories". One with no youtubeId stays
