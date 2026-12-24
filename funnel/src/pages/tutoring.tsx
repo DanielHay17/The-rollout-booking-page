@@ -6,7 +6,7 @@ import { ArrowDown, ArrowRight, Check, Play } from "lucide-react";
 import { ClaudeSetup } from "@/components/claude-setup";
 import { LinkedInMark } from "@/components/linkedin-mark";
 import { StayRing } from "@/components/stay-ring";
-import { ProjectGrid, STORIES_LINKEDIN_COUNT, STORIES_REVIEW_COUNT, Stars } from "@/components/projects";
+import { ProjectGrid, STORIES_REVIEW_COUNT, Stars } from "@/components/projects";
 import { CtaLink, PageColumn, SiteFooter, SiteHeader, mountPage } from "@/components/site";
 import { config } from "@/config";
 import { attribution, currentState } from "@/lib/funnel";
@@ -91,7 +91,7 @@ function TutoringPage() {
               <LinkedInMark className="h-4 w-4 text-[#0a66c2]" />
             </dd>
             <dt className="text-[0.8125rem] leading-snug text-muted-foreground sm:whitespace-nowrap">
-              {STORIES_REVIEW_COUNT} reviews, {STORIES_LINKEDIN_COUNT} on LinkedIn
+              {STORIES_REVIEW_COUNT} client reviews
             </dt>
           </div>
         </dl>
