@@ -4,8 +4,8 @@ import * as React from "react";
 import { ArrowDown, ArrowRight, Check, Play } from "lucide-react";
 
 import { ClaudeSetup } from "@/components/claude-setup";
-import { CLIENT_COUNT, CLIENTS_STILL_HERE, ClientTimeline } from "@/components/client-timeline";
 import { LinkedInMark } from "@/components/linkedin-mark";
+import { StayRing } from "@/components/stay-ring";
 import { ProjectGrid, STORIES_LINKEDIN_COUNT, STORIES_REVIEW_COUNT, Stars } from "@/components/projects";
 import { CtaLink, PageColumn, SiteFooter, SiteHeader, mountPage } from "@/components/site";
 import { config } from "@/config";
@@ -74,16 +74,17 @@ function TutoringPage() {
         </section>
 
         <dl className="mt-10 grid divide-y rounded-md border bg-card sm:grid-cols-2 sm:divide-y-0">
-          <div className="grid gap-4 px-5 py-5 sm:col-span-2 sm:grid-cols-[1fr_1.5fr] sm:items-center sm:gap-8 sm:border-b">
+          <div className="flex items-center gap-5 px-5 py-6 sm:col-span-2 sm:gap-8 sm:border-b sm:px-8">
+            <StayRing percent={plan.stayRate.percent} />
             <div className="flex flex-col">
-              <dt className="order-last mt-2 text-sm text-muted-foreground">
-                Month to month, cancel any time. Each line is a client, from the day they joined. Pale lines have stopped.
+              <dt className="order-last mt-2 text-sm text-muted-foreground sm:text-base">
+                {plan.stayRate.percent}% of clients stay each month, on average since {plan.stayRate.since}. It&apos;s
+                month to month, so they can cancel any time.
               </dt>
-              <dd className="font-serif text-2xl leading-tight font-bold sm:text-[1.75rem]">
-                {CLIENTS_STILL_HERE} of {CLIENT_COUNT} clients still here
+              <dd className="font-serif text-2xl leading-tight font-bold sm:text-[2rem]">
+                There&apos;s a reason our clients stay
               </dd>
             </div>
-            <ClientTimeline />
           </div>
           <Stat value="5.0 stars" label={`from ${STORIES_REVIEW_COUNT} client reviews, ${STORIES_LINKEDIN_COUNT} of them on LinkedIn`}>
             <span className="flex items-center gap-2">

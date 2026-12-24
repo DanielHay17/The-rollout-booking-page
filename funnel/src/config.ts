@@ -92,39 +92,11 @@ export const config = {
     nextWithGst: "$825",
     nextPayUrl: "",
     /**
-     * One line per tutoring client, by the day they joined; `to` is the day
-     * they stopped. Checked in Stripe on `checkedOn`. The page counts these and
-     * draws them, so add a line when someone joins, add `to` when they leave,
-     * and move `checkedOn`. No names here: this repo is public.
+     * The share of tutoring clients who stay from one month to the next, on
+     * average: 100 minus (clients who stopped / total months of tutoring).
+     * Worked out from Stripe on 24 Dec 2026. Redo it when someone leaves.
      */
-    retention: {
-      checkedOn: "2026-12-24",
-      clients: [
-        { from: "2026-09-27", to: "2026-11-15" },
-        { from: "2026-10-20" },
-        { from: "2026-10-26" },
-        { from: "2026-10-26" },
-        { from: "2026-10-31" },
-        { from: "2026-11-02" },
-        { from: "2026-11-10" },
-        { from: "2026-11-10" },
-        { from: "2026-11-10" },
-        { from: "2026-11-15" },
-        { from: "2026-11-17" },
-        { from: "2026-11-19", to: "2026-12-19" },
-        { from: "2026-11-20" },
-        { from: "2026-11-24" },
-        { from: "2026-11-25" },
-        { from: "2026-11-30" },
-        { from: "2026-12-01" },
-        { from: "2026-12-03" },
-        { from: "2026-12-08" },
-        { from: "2026-12-14" },
-        { from: "2026-12-16" },
-        { from: "2026-12-17" },
-        { from: "2026-12-17" },
-      ] as { from: string; to?: string }[],
-    },
+    stayRate: { percent: 92, since: "September 2026" },
     /**
      * Client case studies on YouTube. The first is the video at the top; the
      * rest show under "More client stories". One with no youtubeId stays
