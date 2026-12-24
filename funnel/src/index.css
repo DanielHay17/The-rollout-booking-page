@@ -33,6 +33,32 @@
    mark's rings (circle centre = the photo, see profile-card.tsx). */
 @theme {
   --animate-cover-reveal: cover-reveal 0.9s cubic-bezier(0.87, 0, 0.13, 1) 0.15s both;
+  /* The tutoring page: light running along a line, and rows lighting up in turn. */
+  --animate-beam: beam 2.7s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite both;
+  --animate-row-glow: row-glow 4.5s ease-in-out infinite both;
+
+  @keyframes beam {
+    from {
+      stroke-dashoffset: 45;
+    }
+    to {
+      stroke-dashoffset: -200;
+    }
+  }
+
+  @keyframes row-glow {
+    0%,
+    40%,
+    100% {
+      border-color: var(--border);
+      box-shadow: none;
+    }
+    10%,
+    28% {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgb(123 181 168 / 0.25);
+    }
+  }
 
   @keyframes cover-reveal {
     from {

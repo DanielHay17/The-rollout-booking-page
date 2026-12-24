@@ -340,6 +340,9 @@ const STORIES: Project[] = [
 /** The review count for that grid. */
 export const STORIES_REVIEW_COUNT = STORIES.filter((project) => project.review?.quote && !project.review.pending).length;
 
+/** How many of those reviews are on LinkedIn. */
+export const STORIES_LINKEDIN_COUNT = STORIES.filter((project) => project.review?.linkedin && !project.review.pending).length;
+
 /** Whether a card opens with a picture (or, with ?preview, the slot for one). */
 function hasMedia(project: Project, preview: boolean) {
   return Boolean(project.slides || project.video || project.image || preview);

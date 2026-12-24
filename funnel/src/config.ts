@@ -91,8 +91,11 @@ export const config = {
     nextPrice: "$750",
     nextWithGst: "$825",
     nextPayUrl: "",
-    /** "About 30" is Daniel's own count, 24 Dec 2026. Keep it true. */
-    businessesHelped: "About 30",
+    /**
+     * Tutoring clients ever, and how many haven't left. Checked in Stripe on
+     * 24 Dec 2026. Update both when someone joins or leaves; keep them true.
+     */
+    retention: { clients: 23, stillHere: 21, since: "September 2026" },
     /**
      * Client case studies on YouTube. The first is the video at the top; the
      * rest show under "More client stories". One with no youtubeId stays
