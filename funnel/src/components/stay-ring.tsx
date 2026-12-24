@@ -25,7 +25,7 @@ export function StayRing({ percent }: { percent: number }) {
   }, []);
 
   return (
-    <div ref={box} className="relative h-28 w-28 shrink-0 sm:h-40 sm:w-40" aria-hidden="true">
+    <div ref={box} className="relative h-[4.5rem] w-[4.5rem] shrink-0" aria-hidden="true">
       <svg viewBox="0 0 120 120" fill="none" className="h-full w-full -rotate-90">
         <circle cx="60" cy="60" r={RADIUS} stroke="var(--primary)" strokeOpacity="0.2" strokeWidth="11" />
         <circle
@@ -39,7 +39,7 @@ export function StayRing({ percent }: { percent: number }) {
           className="transition-[stroke-dashoffset] duration-[1400ms] ease-out motion-reduce:transition-none"
         />
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center font-serif text-3xl font-bold sm:text-[2.75rem]">
+      <span className="absolute inset-0 flex items-center justify-center font-serif text-xl font-bold">
         {percent}%
       </span>
     </div>

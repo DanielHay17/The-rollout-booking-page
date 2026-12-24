@@ -10,7 +10,6 @@ import { ProjectGrid, STORIES_LINKEDIN_COUNT, STORIES_REVIEW_COUNT, Stars } from
 import { CtaLink, PageColumn, SiteFooter, SiteHeader, mountPage } from "@/components/site";
 import { config } from "@/config";
 import { attribution, currentState } from "@/lib/funnel";
-import { cn } from "@/lib/utils";
 import { initPixel, trackPixel, trackPixelCustom } from "@/lib/pixel";
 
 /*
@@ -59,7 +58,7 @@ function TutoringPage() {
       <PageColumn className="sm:max-w-[960px]">
         <SiteHeader />
 
-        <section className="mt-9 grid gap-6 sm:mt-12 sm:grid-cols-2 sm:items-center sm:gap-x-10">
+        <section className="mt-7 grid gap-6 sm:mt-8 sm:grid-cols-2 sm:items-center sm:gap-x-10">
           <div>
             <h1 className="text-[2rem] font-bold sm:text-[2.75rem]">A tutor for AI in your business</h1>
             <p className="mt-3 text-muted-foreground sm:text-lg">
@@ -73,31 +72,28 @@ function TutoringPage() {
           {leadVideo ? <VideoCard video={leadVideo} /> : null}
         </section>
 
-        <dl className="mt-10 grid divide-y rounded-md border bg-card sm:grid-cols-2 sm:divide-y-0">
-          <div className="flex items-center gap-5 px-5 py-6 sm:col-span-2 sm:gap-8 sm:border-b sm:px-8">
+        <dl className="mt-7 rounded-md border bg-card sm:flex sm:items-center">
+          <div className="flex items-center gap-4 px-4 py-3 sm:flex-1">
             <StayRing percent={plan.stayRate.percent} />
             <div className="flex flex-col">
-              <dt className="order-last mt-2 text-sm text-muted-foreground sm:text-base">
-                {plan.stayRate.percent}% of clients stay each month, on average since {plan.stayRate.since}. It&apos;s
-                month to month, so they can cancel any time.
+              <dt className="order-last mt-0.5 text-[0.8125rem] leading-snug text-muted-foreground">
+                {plan.stayRate.percent}% stay each month, on average since {plan.stayRate.since}. Cancel any time.
               </dt>
-              <dd className="font-serif text-2xl leading-tight font-bold sm:text-[2rem]">
+              <dd className="font-serif text-lg leading-tight font-bold sm:text-xl">
                 There&apos;s a reason our clients stay
               </dd>
             </div>
           </div>
-          <Stat value="5.0 stars" label={`from ${STORIES_REVIEW_COUNT} client reviews, ${STORIES_LINKEDIN_COUNT} of them on LinkedIn`}>
-            <span className="flex items-center gap-2">
+          <div className="flex items-center justify-between gap-3 border-t px-4 py-2.5 sm:my-3 sm:flex-col sm:items-start sm:gap-1 sm:border-t-0 sm:border-l sm:px-6 sm:py-1">
+            <dd className="flex items-center gap-2">
+              <span className="font-serif text-lg leading-tight font-bold">5.0</span>
               <Stars small />
               <LinkedInMark className="h-4 w-4 text-[#0a66c2]" />
-            </span>
-          </Stat>
-          <Stat className="sm:border-l" value="4 hrs to 30 min" label="a week on staff expense claims, for a Sydney bookkeeper">
-            <span className="block space-y-1.5" aria-hidden="true">
-              <span className="block h-2 rounded-full bg-muted" />
-              <span className="block h-2 w-[12.5%] rounded-full bg-primary" />
-            </span>
-          </Stat>
+            </dd>
+            <dt className="text-[0.8125rem] leading-snug text-muted-foreground sm:whitespace-nowrap">
+              {STORIES_REVIEW_COUNT} reviews, {STORIES_LINKEDIN_COUNT} on LinkedIn
+            </dt>
+          </div>
         </dl>
 
         <section className="mt-14">
@@ -279,28 +275,6 @@ function VideoCard({ video }: { video: CaseStudy }) {
         </span>
       </figcaption>
     </figure>
-  );
-}
-
-function Stat({
-  value,
-  label,
-  className,
-  children,
-}: {
-  value: string;
-  label: string;
-  className?: string;
-  children?: React.ReactNode;
-}) {
-  return (
-    <div className={cn("flex flex-col px-5 py-4", className)}>
-      <dt className="order-last text-sm text-muted-foreground">{label}</dt>
-      <dd>
-        <span className="font-serif text-2xl leading-tight font-bold">{value}</span>
-        <span className="mt-2.5 mb-2.5 block">{children}</span>
-      </dd>
-    </div>
   );
 }
 
