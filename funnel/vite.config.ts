@@ -24,6 +24,7 @@ export default defineConfig({
         sprint: here("./sprint.html"),
         sprint2: here("./sprint2.html"),
         blackFriday: here("./black-friday.html"),
+        tutoring: here("./tutoring.html"),
         booked: here("./booked.html"),
         privacy: here("./privacy.html"),
       },

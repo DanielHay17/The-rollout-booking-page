@@ -73,6 +73,49 @@ export const config = {
     },
   },
 
+  /**
+   * The proposal page on /tutoring, sent to people after a call. The price is
+   * the monthly tutoring plan, taken through Stripe.
+   */
+  tutoring: {
+    /** The Stripe Payment Link: $500 a month, GST added at checkout. */
+    payUrl: "https://buy.stripe.com/fZu8wO1SF2F7aiz1bM2wU0a",
+    price: "$500",
+    withGst: "$550",
+    /**
+     * New clients pay more from this moment. The page then shows the new price
+     * and books a call instead of taking $500, until nextPayUrl is filled in.
+     */
+    risesAt: "2027-02-01T00:00:00+11:00",
+    risesLabel: "1 February 2027",
+    nextPrice: "$750",
+    nextWithGst: "$825",
+    nextPayUrl: "",
+    /** "About 30" is Daniel's own count, 24 Dec 2026. Keep it true. */
+    businessesHelped: "About 30",
+    /**
+     * Client case studies on YouTube. The first is the video at the top; the
+     * rest show under "More client stories". One with no youtubeId stays
+     * hidden, so add it here first and fill the id in once it's public.
+     */
+    videos: [
+      {
+        youtubeId: "ZOszU8uXrfg",
+        thumbnail: "/assets/case-studies/accountant-47-minutes.jpg",
+        title: "A three-way budget in 47 minutes, not six hours",
+        who: "Chris, partner at a 10-person accounting firm",
+        length: "5 min",
+      },
+      {
+        youtubeId: "",
+        thumbnail: "/assets/case-studies/architect-ads.jpg",
+        title: "An architect's first Meta ads, set up with Claude",
+        who: "Glen, architect",
+        length: "2 min",
+      },
+    ],
+  },
+
   /** Daniel's LinkedIn profile, e.g. https://www.linkedin.com/in/... */
   linkedinUrl: "https://www.linkedin.com/in/daniel--hay/",
 
