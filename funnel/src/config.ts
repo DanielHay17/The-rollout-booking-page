@@ -111,6 +111,13 @@ export const config = {
         length: "5 min",
       },
     ],
+    /** Shaun's case study, in place of the picture on that card. Works the same way as Glen's below. */
+    shaunVideo: {
+      youtubeId: "",
+      src: "/assets/case-studies/shaun-pay-run.mp4",
+      thumbnail: "/assets/case-studies/shaun-pay-run.jpg",
+      title: "A bookkeeper hands Claude the fiddly part of expense claims",
+    },
     /**
      * Glen's case study, in place of the picture on his card. It plays the file
      * from this site until youtubeId is filled in, then plays from YouTube.

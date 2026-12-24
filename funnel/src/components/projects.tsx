@@ -636,15 +636,18 @@ function Slot({ className, children }: { className?: string; children: React.Rea
  * Every build, two to a row on desktop, with the reviews lined up across each row.
  * `stories` opens the grid with Shaun and Glen, the two clients the Black
  * Friday emails are about, and shows their before-and-after charts.
- * `glenMedia` takes the place of Glen's screenshot, e.g. his case-study video.
+ * `shaunMedia` and `glenMedia` take the place of those cards' screenshots, e.g.
+ * with a case-study video.
  */
 export function ProjectGrid({
   preview,
   stories = false,
+  shaunMedia,
   glenMedia,
 }: {
   preview: boolean;
   stories?: boolean;
+  shaunMedia?: React.ReactNode;
   glenMedia?: React.ReactNode;
 }) {
   const projects = stories ? STORIES : PROJECTS;
@@ -661,7 +664,7 @@ export function ProjectGrid({
             preview={preview}
             align={align}
             charts={stories}
-            media={project === GLEN ? glenMedia : undefined}
+            media={project === SHAUN ? shaunMedia : project === GLEN ? glenMedia : undefined}
           />
         );
       })}

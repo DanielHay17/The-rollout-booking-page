@@ -122,7 +122,12 @@ function TutoringPage() {
             <Stars small /> <strong>5.0</strong>
             <span className="text-muted-foreground">from {STORIES_REVIEW_COUNT} client reviews</span>
           </p>
-          <ProjectGrid preview={preview} stories glenMedia={<VideoPlayer video={plan.glenVideo} />} />
+          <ProjectGrid
+            preview={preview}
+            stories
+            shaunMedia={<VideoPlayer video={plan.shaunVideo} />}
+            glenMedia={<VideoPlayer video={plan.glenVideo} />}
+          />
         </section>
 
         <section id="start" className="mt-14 scroll-mt-6">
