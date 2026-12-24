@@ -4,11 +4,13 @@ import * as React from "react";
 import { ArrowDown, ArrowRight, Check, Play } from "lucide-react";
 
 import { ClaudeSetup } from "@/components/claude-setup";
+import { CLIENT_COUNT, CLIENTS_STILL_HERE, ClientTimeline } from "@/components/client-timeline";
 import { LinkedInMark } from "@/components/linkedin-mark";
 import { ProjectGrid, STORIES_LINKEDIN_COUNT, STORIES_REVIEW_COUNT, Stars } from "@/components/projects";
 import { CtaLink, PageColumn, SiteFooter, SiteHeader, mountPage } from "@/components/site";
 import { config } from "@/config";
 import { attribution, currentState } from "@/lib/funnel";
+import { cn } from "@/lib/utils";
 import { initPixel, trackPixel, trackPixelCustom } from "@/lib/pixel";
 
 /*
@@ -71,20 +73,25 @@ function TutoringPage() {
           {leadVideo ? <VideoCard video={leadVideo} /> : null}
         </section>
 
-        <dl className="mt-10 grid divide-y rounded-md border bg-card sm:grid-cols-[1.35fr_1fr_1fr] sm:divide-x sm:divide-y-0">
-          <Stat
-            value={`${plan.retention.stillHere} of ${plan.retention.clients} clients still here`}
-            label={`Month to month, cancel any time. Since ${plan.retention.since}.`}
-          >
-            <ClientDots />
-          </Stat>
+        <dl className="mt-10 grid divide-y rounded-md border bg-card sm:grid-cols-2 sm:divide-y-0">
+          <div className="grid gap-4 px-5 py-5 sm:col-span-2 sm:grid-cols-[1fr_1.5fr] sm:items-center sm:gap-8 sm:border-b">
+            <div className="flex flex-col">
+              <dt className="order-last mt-2 text-sm text-muted-foreground">
+                Month to month, cancel any time. Each line is a client, from the day they joined. Pale lines have stopped.
+              </dt>
+              <dd className="font-serif text-2xl leading-tight font-bold sm:text-[1.75rem]">
+                {CLIENTS_STILL_HERE} of {CLIENT_COUNT} clients still here
+              </dd>
+            </div>
+            <ClientTimeline />
+          </div>
           <Stat value="5.0 stars" label={`from ${STORIES_REVIEW_COUNT} client reviews, ${STORIES_LINKEDIN_COUNT} of them on LinkedIn`}>
             <span className="flex items-center gap-2">
               <Stars small />
               <LinkedInMark className="h-4 w-4 text-[#0a66c2]" />
             </span>
           </Stat>
-          <Stat value="4 hrs to 30 min" label="a week on staff expense claims, for a Sydney bookkeeper">
+          <Stat className="sm:border-l" value="4 hrs to 30 min" label="a week on staff expense claims, for a Sydney bookkeeper">
             <span className="block space-y-1.5" aria-hidden="true">
               <span className="block h-2 rounded-full bg-muted" />
               <span className="block h-2 w-[12.5%] rounded-full bg-primary" />
@@ -274,30 +281,25 @@ function VideoCard({ video }: { video: CaseStudy }) {
   );
 }
 
-function Stat({ value, label, children }: { value: string; label: string; children?: React.ReactNode }) {
+function Stat({
+  value,
+  label,
+  className,
+  children,
+}: {
+  value: string;
+  label: string;
+  className?: string;
+  children?: React.ReactNode;
+}) {
   return (
-    <div className="flex flex-col px-5 py-4">
+    <div className={cn("flex flex-col px-5 py-4", className)}>
       <dt className="order-last text-sm text-muted-foreground">{label}</dt>
       <dd>
         <span className="font-serif text-2xl leading-tight font-bold">{value}</span>
         <span className="mt-2.5 mb-2.5 block">{children}</span>
       </dd>
     </div>
-  );
-}
-
-/** One dot per client: filled if they're still here. The text beside it says the same. */
-function ClientDots() {
-  const { clients, stillHere } = plan.retention;
-  return (
-    <span className="flex max-w-[15rem] flex-wrap gap-1.5" aria-hidden="true">
-      {Array.from({ length: clients }, (_, i) => (
-        <span
-          key={i}
-          className={i < stillHere ? "h-3 w-3 rounded-full bg-primary" : "h-3 w-3 rounded-full border-2 border-primary/40"}
-        />
-      ))}
-    </span>
   );
 }
 

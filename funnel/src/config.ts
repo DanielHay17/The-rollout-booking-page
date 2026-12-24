@@ -92,10 +92,39 @@ export const config = {
     nextWithGst: "$825",
     nextPayUrl: "",
     /**
-     * Tutoring clients ever, and how many haven't left. Checked in Stripe on
-     * 24 Dec 2026. Update both when someone joins or leaves; keep them true.
+     * One line per tutoring client, by the day they joined; `to` is the day
+     * they stopped. Checked in Stripe on `checkedOn`. The page counts these and
+     * draws them, so add a line when someone joins, add `to` when they leave,
+     * and move `checkedOn`. No names here: this repo is public.
      */
-    retention: { clients: 23, stillHere: 21, since: "September 2026" },
+    retention: {
+      checkedOn: "2026-12-24",
+      clients: [
+        { from: "2026-09-27", to: "2026-11-15" },
+        { from: "2026-10-20" },
+        { from: "2026-10-26" },
+        { from: "2026-10-26" },
+        { from: "2026-10-31" },
+        { from: "2026-11-02" },
+        { from: "2026-11-10" },
+        { from: "2026-11-10" },
+        { from: "2026-11-10" },
+        { from: "2026-11-15" },
+        { from: "2026-11-17" },
+        { from: "2026-11-19", to: "2026-12-19" },
+        { from: "2026-11-20" },
+        { from: "2026-11-24" },
+        { from: "2026-11-25" },
+        { from: "2026-11-30" },
+        { from: "2026-12-01" },
+        { from: "2026-12-03" },
+        { from: "2026-12-08" },
+        { from: "2026-12-14" },
+        { from: "2026-12-16" },
+        { from: "2026-12-17" },
+        { from: "2026-12-17" },
+      ] as { from: string; to?: string }[],
+    },
     /**
      * Client case studies on YouTube. The first is the video at the top; the
      * rest show under "More client stories". One with no youtubeId stays
