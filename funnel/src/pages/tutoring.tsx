@@ -59,7 +59,7 @@ function TutoringPage() {
       <PageColumn className="sm:max-w-[960px]">
         <SiteHeader />
 
-        <section className="mt-9 grid gap-6 sm:mt-12 sm:grid-cols-2 sm:items-center sm:gap-x-10">
+        <section className="mt-7 grid gap-6 sm:mt-8 sm:grid-cols-2 sm:items-center sm:gap-x-10">
           <div>
             <h1 className="text-[2rem] font-bold sm:text-[2.75rem]">A tutor for AI in your business</h1>
             <p className="mt-3 text-muted-foreground sm:text-lg">
@@ -73,29 +73,30 @@ function TutoringPage() {
           {leadVideo ? <VideoCard video={leadVideo} /> : null}
         </section>
 
-        <dl className="mt-10 grid divide-y rounded-md border bg-card sm:grid-cols-2 sm:divide-y-0">
-          <div className="flex items-center gap-5 px-5 py-6 sm:col-span-2 sm:gap-8 sm:border-b sm:px-8">
+        <dl className="mt-7 grid grid-cols-2 rounded-md border bg-card md:grid-cols-[1.7fr_1fr_1.15fr]">
+          <div className="col-span-2 flex items-center gap-4 border-b px-4 py-3 md:col-span-1 md:border-r md:border-b-0">
             <StayRing percent={plan.stayRate.percent} />
             <div className="flex flex-col">
-              <dt className="order-last mt-2 text-sm text-muted-foreground sm:text-base">
-                {plan.stayRate.percent}% of clients stay each month, on average since {plan.stayRate.since}. It&apos;s
-                month to month, so they can cancel any time.
+              <dt className="order-last mt-0.5 text-[0.8125rem] leading-snug text-muted-foreground">
+                {plan.stayRate.percent}% stay each month, on average since {plan.stayRate.since}. Cancel any time.
               </dt>
-              <dd className="font-serif text-2xl leading-tight font-bold sm:text-[2rem]">
-                There&apos;s a reason our clients stay
-              </dd>
+              <dd className="font-serif text-lg leading-tight font-bold">There&apos;s a reason our clients stay</dd>
             </div>
           </div>
-          <Stat value="5.0 stars" label={`from ${STORIES_REVIEW_COUNT} client reviews, ${STORIES_LINKEDIN_COUNT} of them on LinkedIn`}>
-            <span className="flex items-center gap-2">
+          <Stat
+            className="border-r"
+            value="5.0 stars"
+            label={`${STORIES_REVIEW_COUNT} client reviews, ${STORIES_LINKEDIN_COUNT} on LinkedIn`}
+          >
+            <span className="flex items-center gap-1.5">
               <Stars small />
-              <LinkedInMark className="h-4 w-4 text-[#0a66c2]" />
+              <LinkedInMark className="h-3.5 w-3.5 text-[#0a66c2]" />
             </span>
           </Stat>
-          <Stat className="sm:border-l" value="4 hrs to 30 min" label="a week on staff expense claims, for a Sydney bookkeeper">
-            <span className="block space-y-1.5" aria-hidden="true">
-              <span className="block h-2 rounded-full bg-muted" />
-              <span className="block h-2 w-[12.5%] rounded-full bg-primary" />
+          <Stat value="4 hrs to 30 min" label="a week on expense claims, for a Sydney bookkeeper">
+            <span className="block space-y-1" aria-hidden="true">
+              <span className="block h-1.5 rounded-full bg-muted" />
+              <span className="block h-1.5 w-[12.5%] rounded-full bg-primary" />
             </span>
           </Stat>
         </dl>
@@ -294,11 +295,11 @@ function Stat({
   children?: React.ReactNode;
 }) {
   return (
-    <div className={cn("flex flex-col px-5 py-4", className)}>
-      <dt className="order-last text-sm text-muted-foreground">{label}</dt>
+    <div className={cn("flex flex-col justify-center px-4 py-3", className)}>
+      <dt className="order-last text-[0.8125rem] leading-snug text-muted-foreground">{label}</dt>
       <dd>
-        <span className="font-serif text-2xl leading-tight font-bold">{value}</span>
-        <span className="mt-2.5 mb-2.5 block">{children}</span>
+        <span className="font-serif text-lg leading-tight font-bold">{value}</span>
+        <span className="mt-1 mb-1.5 block">{children}</span>
       </dd>
     </div>
   );
